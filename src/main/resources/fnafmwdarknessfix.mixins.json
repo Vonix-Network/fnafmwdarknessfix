@@ -1,0 +1,1 @@
+{"client":["ShaderModsVeilLightingMixin"],"compatibilityLevel":"JAVA_21","injectors":{"defaultRequire":0},"minVersion":"0.8.5","package":"network.vonix.fnafmwdarknessfix.mixin","plugin":"network.vonix.fnafmwdarknessfix.mixin.FnafDarknessFixMixinPlugin","required":false}

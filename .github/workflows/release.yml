@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - name: Checksums
+        run: cd build/libs && sha256sum *.jar > SHA256SUMS
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/libs/*.jar
+            build/libs/SHA256SUMS
+          body: |
+            Client-side companion fix for FNAF: Management Wanted (alpha 1.0.0 snapshot 1.1) on Minecraft 1.21.1 / NeoForge 21.1.268+.
+
+            Fixes the Veil lighting path leaving the world dark even at midday: forces Management Wanted's own ShaderMods.veilLighting() gate off so the mod uses its built-in vanilla fallback lighting (flashlight keeps working via its lightmap boost). Trade-off: MW's decorative Veil light fixtures stop emitting their custom glow.
+
+            Install client-side only, alongside Management Wanted. Inert without it.

@@ -1,0 +1,49 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''Client-side companion fix for Five Nights at Freddy's: Management Wanted.
+
+Management Wanted sends all of its custom lighting through Veil whenever Veil is
+installed and no Iris/Oculus shader mod is present. In the alpha 1.0.0 snapshot 1.1
+build, that Veil lighting path leaves the world drastically under-lit — dark even
+at midday — so players need a flashlight, torches, or night vision to see.
+
+This patch flips Management Wanted's own lighting gate (ShaderMods.veilLighting)
+off, so the mod uses its built-in vanilla fallback lighting, exactly as it does
+when Veil is absent. Its lightmap flashlight boost keeps working. Veil stays
+installed; only the lighting takeover is disabled. Trade-off: MW's decorative
+Veil light fixtures (stage lights, area lights) stop emitting their custom glow.
+
+Client-side only. Inert when Management Wanted is not installed.
+Does not work without the original mod — this is a companion fix, not a port.'''
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.fnafmwdarknessfix]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fnafmwdarknessfix]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fnafmwdarknessfix]]
+modId = "fnafmw"
+type = "optional"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[mixins]]
+config = "${mod_id}.mixins.json"
